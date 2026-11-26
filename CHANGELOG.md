@@ -2,6 +2,10 @@
 
 Versions 0.1.5 through 0.3.0 are not recorded in this file. Published versions in that span are listed in [GitHub Releases](https://github.com/Duoasa/DSH-to-Figma/releases) as v0.2.1, v0.2.2, v0.2.3, and v0.3.0. This file continues from 0.3.1.
 
+## Unreleased
+
+- Keep a document connected while it has queued or running work. The sweep used to remove documents silent for 45 s, and the companion cannot heartbeat while the plugin thread executes a script (large repaints, whole-page scans, multi-megabyte reads). Long legitimate operations therefore failed their own call with "Figma disconnected" and left the companion asking to be reopened; only idle documents are pruned now. The idle and sweep intervals are injectable for tests.
+
 ## 0.4.1 — 2026-11-10
 
 - Publish to npm with broad DSH peer ranges; keep the package and companion at 0.4.1.
